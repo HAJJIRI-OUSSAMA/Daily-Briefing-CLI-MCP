@@ -1,0 +1,44 @@
+[project]
+name = "daily-briefing-cli"
+version = "0.1.0"
+description = "Daily Briefing CLI that uses MCP servers for weather and calendar context"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.28.1",
+  "icalendar>=6.1.0",
+  "mcp[cli]>=1.12.0",
+  "openai>=1.40.0",
+  "pydantic>=2.8.2",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.1",
+]
+
+[project.scripts]
+daily-briefing = "briefing_cli.main:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/briefing_cli"]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.11.2",
+  "pytest>=8.3.3",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.6.9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
